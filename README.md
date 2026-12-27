@@ -1,0 +1,72 @@
+# 齐博士读《水浒传》播客网站
+
+一个纯静态的 GitHub Pages 站点，用来存放《水浒传》讲书音频、文字稿和后续课程。
+
+## 目录结构
+
+```text
+shuihu-podcast/
+├── index.html              首页：课程目录 / 课程说明 / 阅读进度
+├── lessons/
+│   └── lesson-01.html      第 1 课文字稿（含播放器）
+├── assets/
+│   ├── style.css           全站样式（宋韵书卷风格，深墨 + 宣纸 + 朱印）
+│   ├── app.js              自建播放器、顶栏吸顶、阅读进度
+│   ├── favicon.svg         站点图标
+│   └── audio/
+│       └── lesson-01.mp3   第 1 课音频（2.5 MB）
+└── README.md
+```
+
+## 本地预览
+
+在项目根目录运行：
+
+```bash
+python3 -m http.server 8000
+```
+
+然后打开 `http://localhost:8000`。直接双击 `index.html` 也能看，但用本地服务器更接近线上效果。
+
+## 上传到 GitHub Pages
+
+1. 在 GitHub 新建一个公开仓库，例如 `shuihu-podcast`。
+2. 把本文件夹里的全部文件上传到仓库根目录（`index.html` 要在最外层）。
+3. 进入仓库 **Settings → Pages**。
+4. **Source** 选 `Deploy from a branch`。
+5. **Branch** 选 `main`，目录选 `/ (root)`，点 **Save**。
+6. 等一两分钟，访问：
+
+```text
+https://你的用户名.github.io/shuihu-podcast/
+```
+
+## 音频规范
+
+第 1 课音频是 64 kbps 单声道 MP3，5 分 25 秒，约 2.5 MB。原始 WAV 约 55 MB，不适合放进仓库。
+
+新增课程时，先把 WAV 转成 MP3：
+
+```bash
+ffmpeg -i lesson-02.wav -codec:a libmp3lame -b:a 64k -ac 1 -ar 44100 lesson-02.mp3
+```
+
+再放到 `assets/audio/lesson-02.mp3`。
+
+## 新增一课
+
+1. 复制 `lessons/lesson-01.html`，改名为 `lesson-02.html`。
+2. 改页面标题、`kicker`、正文、`data-src`（音频路径）和返回链接。
+3. 音频放到 `assets/audio/lesson-02.mp3`。
+4. 在 `index.html` 的 `.ep-list` 里复制一张课程卡片，改编号、标题、简介、`data-src` 和时长。
+5. 更新首页“阅读进度”里的百分比和文案。
+
+## 播放器说明
+
+- 播放器由 `assets/app.js` 生成，页面里只需要一个带 `data-src` 和 `data-duration`（秒）的 `.player` 容器。
+- 支持点击播放/暂停、点击或拖动进度条、键盘左右键（±5 秒，Shift ±30 秒）。
+- 同一页面有多个播放器时，播放新的会自动暂停上一个。
+
+## 素材说明
+
+当前站点没有使用任何外部图片，所有视觉都是 CSS 与极小的内嵌 SVG 完成的，加载快、不依赖图床、链接也不会过期。
