@@ -9,14 +9,16 @@ shuihu-podcast/
 ├── index.html              首页：课程目录 / 课程说明 / 阅读进度
 ├── lessons/
 │   ├── lesson-01.html      第 1 课文字稿（含播放器）
-│   └── lesson-02.html      第 2 课文字稿（含播放器）
+│   ├── lesson-02.html      第 2 课文字稿（含播放器）
+│   └── lesson-03.html      第 3 课文字稿（含播放器）
 ├── assets/
 │   ├── style.css           全站样式（宋韵书卷风格，深墨 + 宣纸 + 朱印）
 │   ├── app.js              自建播放器、顶栏吸顶、阅读进度
 │   ├── favicon.svg         站点图标
 │   └── audio/
 │       ├── lesson-01.mp3   第 1 课音频（2.5 MB，5 分 25 秒）
-│       └── lesson-02.mp3   第 2 课音频（6.8 MB，14 分 48 秒）
+│       ├── lesson-02.mp3   第 2 课音频（6.8 MB，14 分 48 秒）
+│       └── lesson-03.mp3   第 3 课音频（7.0 MB，15 分 15 秒）
 └── README.md
 ```
 
@@ -45,7 +47,7 @@ https://你的用户名.github.io/shuihu-podcast/
 
 ## 音频规范
 
-第 1 课音频是 64 kbps 单声道 MP3，5 分 25 秒，约 2.5 MB；第 2 课 14 分 48 秒，约 6.8 MB。原始 WAV 动辄几十上百 MB，不适合放进仓库。
+第 1 课音频是 64 kbps 单声道 MP3，5 分 25 秒，约 2.5 MB；第 2 课 14 分 48 秒，约 6.8 MB；第 3 课 15 分 15 秒，约 7.0 MB。原始 WAV 动辄几十上百 MB，不适合放进仓库。
 
 新增课程时，先把 WAV 转成 MP3：
 
