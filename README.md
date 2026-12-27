@@ -8,13 +8,15 @@
 shuihu-podcast/
 ├── index.html              首页：课程目录 / 课程说明 / 阅读进度
 ├── lessons/
-│   └── lesson-01.html      第 1 课文字稿（含播放器）
+│   ├── lesson-01.html      第 1 课文字稿（含播放器）
+│   └── lesson-02.html      第 2 课文字稿（含播放器）
 ├── assets/
 │   ├── style.css           全站样式（宋韵书卷风格，深墨 + 宣纸 + 朱印）
 │   ├── app.js              自建播放器、顶栏吸顶、阅读进度
 │   ├── favicon.svg         站点图标
 │   └── audio/
-│       └── lesson-01.mp3   第 1 课音频（2.5 MB）
+│       ├── lesson-01.mp3   第 1 课音频（2.5 MB，5 分 25 秒）
+│       └── lesson-02.mp3   第 2 课音频（6.8 MB，14 分 48 秒）
 └── README.md
 ```
 
@@ -43,15 +45,27 @@ https://你的用户名.github.io/shuihu-podcast/
 
 ## 音频规范
 
-第 1 课音频是 64 kbps 单声道 MP3，5 分 25 秒，约 2.5 MB。原始 WAV 约 55 MB，不适合放进仓库。
+第 1 课音频是 64 kbps 单声道 MP3，5 分 25 秒，约 2.5 MB；第 2 课 14 分 48 秒，约 6.8 MB。原始 WAV 动辄几十上百 MB，不适合放进仓库。
 
 新增课程时，先把 WAV 转成 MP3：
 
 ```bash
-ffmpeg -i lesson-02.wav -codec:a libmp3lame -b:a 64k -ac 1 -ar 44100 lesson-02.mp3
+# 单段
+ffmpeg -i lesson-03.wav -codec:a libmp3lame -b:a 64k -ac 1 -ar 44100 lesson-03.mp3
 ```
 
-再放到 `assets/audio/lesson-02.mp3`。
+如果文稿较长、一次合成被截断，可以分两三段生成，再按下面的方式合并（第二课就是这么做的）：
+
+```bash
+# 1) 各段先统一响度到 -16 LUFS（两遍 loudnorm），避免段与段之间音量忽大忽小
+# 2) 段间插入 0.45 秒静音，用 concat 拼接
+ffmpeg -f lavfi -t 0.45 -i anullsrc=r=44100:cl=stereo -c:a pcm_s16le gap.wav
+printf "file '%s'\n" a.wav gap.wav b.wav gap.wav c.wav > list.txt
+ffmpeg -f concat -safe 0 -i list.txt -c:a pcm_s16le full.wav
+ffmpeg -i full.wav -codec:a libmp3lame -b:a 64k -ac 1 -ar 44100 lesson-03.mp3
+```
+
+再放到 `assets/audio/lesson-03.mp3`。
 
 ## 新增一课
 
